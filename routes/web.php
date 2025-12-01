@@ -1,14 +1,27 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
+
+Route::get('/test', function() {
+    return Auth::user();
+});
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
 
-Route::view('dashboard', 'dashboard')
+Route::get('dashboard', function () {
+
+    if (Auth::user()->role === User::ROLE_ADMIN) {
+        return view('admin.dashboard');
+    }
+
+    return view('public.dashboard');
+
+})
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
@@ -23,17 +36,10 @@ Route::middleware(['auth'])->group(function () {
         ->middleware(
             when(
                 Features::canManageTwoFactorAuthentication()
-                    && Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword'),
+                && Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword'),
                 ['password.confirm'],
                 [],
             ),
         )
         ->name('two-factor.show');
 });
-
-Route::get('lang/{locale}', function ($locale) {
-    if (in_array($locale, ['en', 'id'])) {
-        session(['locale' => $locale]);
-    }
-    return back();
-})->name('lang.switch');
