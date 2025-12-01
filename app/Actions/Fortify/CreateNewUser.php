@@ -27,12 +27,20 @@ class CreateNewUser implements CreatesNewUsers
                 'max:255',
                 Rule::unique(User::class),
             ],
+            'phone' => ['required', 'string', 'regex:/^\+?[0-9]{10,15}$/', 'max:255', Rule::unique(User::class)],
+            'birthday' => ['required', 'date'],
+            'address' => ['required', 'string', 'max:500'],
+            'gender' => ['required', 'in:Pria,Wanita'],
             'password' => $this->passwordRules(),
         ])->validate();
 
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
+            'phone' => $input['phone'],
+            'birthday' => $input['birthday'],
+            'address' => $input['address'],
+            'gender' => $input['gender'],
             'password' => $input['password'],
         ]);
     }

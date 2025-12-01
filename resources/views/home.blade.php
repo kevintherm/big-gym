@@ -20,11 +20,11 @@
                     </a>
                 </div>
                 <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#features" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('landing.nav.features') }}</a>
-                    <a href="#classes" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('landing.nav.classes') }}</a>
-                    <a href="#gallery" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('landing.nav.gallery') }}</a>
-                    <a href="#pricing" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('landing.nav.membership') }}</a>
-                    <a href="#contact" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('landing.nav.contact') }}</a>
+                    <a href="#features" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('home.nav.features') }}</a>
+                    <a href="#classes" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('home.nav.classes') }}</a>
+                    <a href="#gallery" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('home.nav.gallery') }}</a>
+                    <a href="#pricing" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('home.nav.membership') }}</a>
+                    <a href="#contact" class="text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition">{{ __('home.nav.contact') }}</a>
                     
                     <!-- Language Dropdown -->
                     <div class="relative ml-4">
@@ -43,11 +43,11 @@
                     @if (Route::has('login'))
                         <div class="flex items-center space-x-4 ml-4">
                             @auth
-                                <a href="{{ url('/dashboard') }}" class="text-sm font-semibold text-zinc-900 dark:text-white hover:underline">{{ __('landing.nav.dashboard') }}</a>
+                                <a href="{{ url('/dashboard') }}" class="text-sm font-semibold text-zinc-900 dark:text-white hover:underline">{{ __('home.nav.dashboard') }}</a>
                             @else
-                                <a href="{{ route('login') }}" class="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">{{ __('landing.nav.login') }}</a>
+                                <a href="{{ route('login') }}" class="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">{{ __('home.nav.login') }}</a>
                                 @if (Route::has('register'))
-                                    <a href="{{ route('register') }}" class="px-4 py-2 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 text-sm font-semibold transition">{{ __('landing.nav.join_now') }}</a>
+                                    <a href="{{ route('register') }}" class="px-4 py-2 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 text-sm font-semibold transition">{{ __('home.nav.join_now') }}</a>
                                 @endif
                             @endauth
                         </div>
@@ -66,11 +66,11 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('landing.nav.features') }}</a>
-                <a href="#classes" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('landing.nav.classes') }}</a>
-                <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('landing.nav.gallery') }}</a>
-                <a href="#pricing" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('landing.nav.membership') }}</a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('landing.nav.contact') }}</a>
+                <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('home.nav.features') }}</a>
+                <a href="#classes" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('home.nav.classes') }}</a>
+                <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('home.nav.gallery') }}</a>
+                <a href="#pricing" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('home.nav.membership') }}</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('home.nav.contact') }}</a>
                 
                 <div class="border-t border-zinc-200 dark:border-zinc-800 my-2"></div>
                 <div class="px-3 py-2">
@@ -84,11 +84,11 @@
 
                 @if (Route::has('login'))
                     @auth
-                        <a href="{{ url('/dashboard') }}" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('landing.nav.dashboard') }}</a>
+                        <a href="{{ url('/dashboard') }}" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('home.nav.dashboard') }}</a>
                     @else
-                        <a href="{{ route('login') }}" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('landing.nav.login') }}</a>
+                        <a href="{{ route('login') }}" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('home.nav.login') }}</a>
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('landing.nav.join_now') }}</a>
+                            <a href="{{ route('register') }}" class="block px-3 py-2 rounded-md text-base font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:text-white dark:hover:bg-zinc-800">{{ __('home.nav.join_now') }}</a>
                         @endif
                     @endauth
                 @endif
@@ -111,22 +111,22 @@
                 <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
                     <div class="inline-flex items-center px-3 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm mb-6">
                         <span class="flex h-2 w-2 rounded-full bg-red-600 mr-2"></span>
-                        <span class="text-sm font-medium text-zinc-600 dark:text-zinc-400">{{ __('landing.hero.new_classes') }}</span>
+                        <span class="text-sm font-medium text-zinc-600 dark:text-zinc-400">{{ __('home.hero.new_classes') }}</span>
                     </div>
                     <h1 class="text-4xl tracking-tight font-extrabold text-zinc-900 dark:text-white sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl">
-                        <span class="block xl:inline">{{ __('landing.hero.title_1') }}</span>
-                        <span class="block text-red-600 xl:inline">{{ __('landing.hero.title_2') }}</span>
+                        <span class="block xl:inline">{{ __('home.hero.title_1') }}</span>
+                        <span class="block text-red-600 xl:inline">{{ __('home.hero.title_2') }}</span>
                     </h1>
                     <p class="mt-3 text-base text-zinc-500 dark:text-zinc-400 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
-                        {{ __('landing.hero.description') }}
+                        {{ __('home.hero.description') }}
                     </p>
                     <div class="mt-8 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left lg:mx-0">
                         <div class="flex flex-col sm:flex-row gap-4">
                             <a href="{{ route('register') }}" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 md:py-4 md:text-lg md:px-10 transition shadow-lg shadow-red-600/20">
-                                {{ __('landing.hero.start_trial') }}
+                                {{ __('home.hero.start_trial') }}
                             </a>
                             <a href="#features" class="inline-flex items-center justify-center px-8 py-3 border border-zinc-300 dark:border-zinc-700 text-base font-medium rounded-lg text-zinc-700 dark:text-zinc-200 bg-white dark:bg-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-700 md:py-4 md:text-lg md:px-10 transition">
-                                {{ __('landing.hero.learn_more') }}
+                                {{ __('home.hero.learn_more') }}
                             </a>
                         </div>
                     </div>
@@ -144,12 +144,12 @@
     <div id="features" class="py-16 bg-white dark:bg-zinc-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
-                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">{{ __('landing.features.subtitle') }}</h2>
+                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">{{ __('home.features.subtitle') }}</h2>
                 <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-                    {{ __('landing.features.title') }}
+                    {{ __('home.features.title') }}
                 </p>
                 <p class="mt-4 max-w-2xl text-xl text-zinc-500 dark:text-zinc-400 mx-auto">
-                    {{ __('landing.features.description') }}
+                    {{ __('home.features.description') }}
                 </p>
             </div>
 
@@ -166,9 +166,9 @@
                                         </svg>
                                     </span>
                                 </div>
-                                <h3 class="mt-8 text-lg font-medium text-zinc-900 dark:text-white tracking-tight">{{ __('landing.features.equipment_title') }}</h3>
+                                <h3 class="mt-8 text-lg font-medium text-zinc-900 dark:text-white tracking-tight">{{ __('home.features.equipment_title') }}</h3>
                                 <p class="mt-5 text-base text-zinc-500 dark:text-zinc-400">
-                                    {{ __('landing.features.equipment_desc') }}
+                                    {{ __('home.features.equipment_desc') }}
                                 </p>
                             </div>
                         </div>
@@ -185,9 +185,9 @@
                                         </svg>
                                     </span>
                                 </div>
-                                <h3 class="mt-8 text-lg font-medium text-zinc-900 dark:text-white tracking-tight">{{ __('landing.features.trainers_title') }}</h3>
+                                <h3 class="mt-8 text-lg font-medium text-zinc-900 dark:text-white tracking-tight">{{ __('home.features.trainers_title') }}</h3>
                                 <p class="mt-5 text-base text-zinc-500 dark:text-zinc-400">
-                                    {{ __('landing.features.trainers_desc') }}
+                                    {{ __('home.features.trainers_desc') }}
                                 </p>
                             </div>
                         </div>
@@ -204,9 +204,9 @@
                                         </svg>
                                     </span>
                                 </div>
-                                <h3 class="mt-8 text-lg font-medium text-zinc-900 dark:text-white tracking-tight">{{ __('landing.features.access_title') }}</h3>
+                                <h3 class="mt-8 text-lg font-medium text-zinc-900 dark:text-white tracking-tight">{{ __('home.features.access_title') }}</h3>
                                 <p class="mt-5 text-base text-zinc-500 dark:text-zinc-400">
-                                    {{ __('landing.features.access_desc') }}
+                                    {{ __('home.features.access_desc') }}
                                 </p>
                             </div>
                         </div>
@@ -220,12 +220,12 @@
     <div id="classes" class="py-16 bg-zinc-50 dark:bg-zinc-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">{{ __('landing.classes.subtitle') }}</h2>
+                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">{{ __('home.classes.subtitle') }}</h2>
                 <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-                    {{ __('landing.classes.title') }}
+                    {{ __('home.classes.title') }}
                 </p>
                 <p class="mt-4 max-w-2xl text-xl text-zinc-500 dark:text-zinc-400 mx-auto">
-                    {{ __('landing.classes.description') }}
+                    {{ __('home.classes.description') }}
                 </p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -234,8 +234,8 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
                     <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="HIIT" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
                     <div class="absolute bottom-0 left-0 p-6 z-20">
-                        <h3 class="text-xl font-bold text-white">{{ __('landing.classes.hiit_title') }}</h3>
-                        <p class="text-zinc-300 text-sm mt-2">{{ __('landing.classes.hiit_desc') }}</p>
+                        <h3 class="text-xl font-bold text-white">{{ __('home.classes.hiit_title') }}</h3>
+                        <p class="text-zinc-300 text-sm mt-2">{{ __('home.classes.hiit_desc') }}</p>
                     </div>
                 </div>
                 <!-- Class 2 -->
@@ -243,8 +243,8 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
                     <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Yoga" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
                     <div class="absolute bottom-0 left-0 p-6 z-20">
-                        <h3 class="text-xl font-bold text-white">{{ __('landing.classes.yoga_title') }}</h3>
-                        <p class="text-zinc-300 text-sm mt-2">{{ __('landing.classes.yoga_desc') }}</p>
+                        <h3 class="text-xl font-bold text-white">{{ __('home.classes.yoga_title') }}</h3>
+                        <p class="text-zinc-300 text-sm mt-2">{{ __('home.classes.yoga_desc') }}</p>
                     </div>
                 </div>
                 <!-- Class 3 -->
@@ -252,8 +252,8 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
                     <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Strength" class="w-full h-64 object-cover group-hover:scale-105 transition duration-300">
                     <div class="absolute bottom-0 left-0 p-6 z-20">
-                        <h3 class="text-xl font-bold text-white">{{ __('landing.classes.strength_title') }}</h3>
-                        <p class="text-zinc-300 text-sm mt-2">{{ __('landing.classes.strength_desc') }}</p>
+                        <h3 class="text-xl font-bold text-white">{{ __('home.classes.strength_title') }}</h3>
+                        <p class="text-zinc-300 text-sm mt-2">{{ __('home.classes.strength_desc') }}</p>
                     </div>
                 </div>
             </div>
@@ -265,23 +265,23 @@
         <div class="max-w-7xl mx-auto py-12 px-4 sm:py-16 sm:px-6 lg:px-8 lg:py-20">
             <div class="max-w-4xl mx-auto text-center">
                 <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
-                    {{ __('landing.stats.title') }}
+                    {{ __('home.stats.title') }}
                 </h2>
                 <p class="mt-3 text-xl text-red-200 sm:mt-4">
-                    {{ __('landing.stats.subtitle') }}
+                    {{ __('home.stats.subtitle') }}
                 </p>
             </div>
             <dl class="mt-10 text-center sm:max-w-3xl sm:mx-auto sm:grid sm:grid-cols-3 sm:gap-8">
                 <div class="flex flex-col">
-                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-red-200">{{ __('landing.stats.members') }}</dt>
+                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-red-200">{{ __('home.stats.members') }}</dt>
                     <dd class="order-1 text-5xl font-extrabold text-white">500+</dd>
                 </div>
                 <div class="flex flex-col mt-10 sm:mt-0">
-                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-red-200">{{ __('landing.stats.classes_week') }}</dt>
+                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-red-200">{{ __('home.stats.classes_week') }}</dt>
                     <dd class="order-1 text-5xl font-extrabold text-white">40+</dd>
                 </div>
                 <div class="flex flex-col mt-10 sm:mt-0">
-                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-red-200">{{ __('landing.stats.trainers') }}</dt>
+                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-red-200">{{ __('home.stats.trainers') }}</dt>
                     <dd class="order-1 text-5xl font-extrabold text-white">12</dd>
                 </div>
             </dl>
@@ -292,12 +292,12 @@
     <div id="gallery" class="py-16 bg-white dark:bg-zinc-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">{{ __('landing.gallery.subtitle') }}</h2>
+                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">{{ __('home.gallery.subtitle') }}</h2>
                 <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-                    {{ __('landing.gallery.title') }}
+                    {{ __('home.gallery.title') }}
                 </p>
                 <p class="mt-4 max-w-2xl text-xl text-zinc-500 dark:text-zinc-400 mx-auto">
-                    {{ __('landing.gallery.description') }}
+                    {{ __('home.gallery.description') }}
                 </p>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -328,38 +328,38 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <h2 class="text-3xl font-extrabold text-zinc-900 dark:text-white sm:text-4xl">
-                    {{ __('landing.pricing.title') }}
+                    {{ __('home.pricing.title') }}
                 </h2>
                 <p class="mt-4 text-xl text-zinc-500 dark:text-zinc-400">
-                    {{ __('landing.pricing.subtitle') }}
+                    {{ __('home.pricing.subtitle') }}
                 </p>
             </div>
             <div class="mt-12 space-y-4 sm:mt-16 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-6 lg:max-w-4xl lg:mx-auto xl:max-w-none xl:mx-0 xl:grid-cols-3">
                 <!-- Basic Plan -->
                 <div class="border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-sm divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-900">
                     <div class="p-6">
-                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('landing.pricing.basic.name') }}</h2>
+                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('home.pricing.basic.name') }}</h2>
                         <p class="mt-4">
                             <span class="text-4xl font-extrabold text-zinc-900 dark:text-white">$29</span>
-                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.month') }}</span>
+                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.month') }}</span>
                         </p>
-                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.basic.desc') }}</p>
-                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-zinc-800 border border-zinc-800 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 transition">{{ __('landing.pricing.basic.cta') }}</a>
+                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.basic.desc') }}</p>
+                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-zinc-800 border border-zinc-800 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 transition">{{ __('home.pricing.basic.cta') }}</a>
                     </div>
                     <div class="pt-6 pb-8 px-6">
-                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('landing.pricing.whats_included') }}</h3>
+                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('home.pricing.whats_included') }}</h3>
                         <ul class="mt-6 space-y-4">
                             <li class="flex space-x-3">
                                 <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.features.gym_access') }}</span>
+                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.gym_access') }}</span>
                             </li>
                             <li class="flex space-x-3">
                                 <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.features.locker_access') }}</span>
+                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.locker_access') }}</span>
                             </li>
                         </ul>
                     </div>
@@ -367,36 +367,36 @@
 
                 <!-- Pro Plan -->
                 <div class="border border-red-500 rounded-lg shadow-md divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-900 relative">
-                    <div class="absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full uppercase tracking-wide">{{ __('landing.pricing.pro.popular') }}</div>
+                    <div class="absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full uppercase tracking-wide">{{ __('home.pricing.pro.popular') }}</div>
                     <div class="p-6">
-                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('landing.pricing.pro.name') }}</h2>
+                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('home.pricing.pro.name') }}</h2>
                         <p class="mt-4">
                             <span class="text-4xl font-extrabold text-zinc-900 dark:text-white">$49</span>
-                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.month') }}</span>
+                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.month') }}</span>
                         </p>
-                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.pro.desc') }}</p>
-                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-red-600 border border-red-600 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-red-700 transition">{{ __('landing.pricing.pro.cta') }}</a>
+                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.pro.desc') }}</p>
+                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-red-600 border border-red-600 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-red-700 transition">{{ __('home.pricing.pro.cta') }}</a>
                     </div>
                     <div class="pt-6 pb-8 px-6">
-                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('landing.pricing.whats_included') }}</h3>
+                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('home.pricing.whats_included') }}</h3>
                         <ul class="mt-6 space-y-4">
                             <li class="flex space-x-3">
                                 <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.features.24_7_access') }}</span>
+                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.24_7_access') }}</span>
                             </li>
                             <li class="flex space-x-3">
                                 <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.features.all_classes') }}</span>
+                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.all_classes') }}</span>
                             </li>
                             <li class="flex space-x-3">
                                 <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.features.guest_pass') }}</span>
+                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.guest_pass') }}</span>
                             </li>
                         </ul>
                     </div>
@@ -405,34 +405,34 @@
                 <!-- Elite Plan -->
                 <div class="border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-sm divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-900">
                     <div class="p-6">
-                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('landing.pricing.elite.name') }}</h2>
+                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('home.pricing.elite.name') }}</h2>
                         <p class="mt-4">
                             <span class="text-4xl font-extrabold text-zinc-900 dark:text-white">$89</span>
-                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.month') }}</span>
+                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.month') }}</span>
                         </p>
-                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.elite.desc') }}</p>
-                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-zinc-800 border border-zinc-800 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 transition">{{ __('landing.pricing.elite.cta') }}</a>
+                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.elite.desc') }}</p>
+                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-zinc-800 border border-zinc-800 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 transition">{{ __('home.pricing.elite.cta') }}</a>
                     </div>
                     <div class="pt-6 pb-8 px-6">
-                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('landing.pricing.whats_included') }}</h3>
+                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('home.pricing.whats_included') }}</h3>
                         <ul class="mt-6 space-y-4">
                             <li class="flex space-x-3">
                                 <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.features.everything_pro') }}</span>
+                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.everything_pro') }}</span>
                             </li>
                             <li class="flex space-x-3">
                                 <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.features.personal_training') }}</span>
+                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.personal_training') }}</span>
                             </li>
                             <li class="flex space-x-3">
                                 <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('landing.pricing.features.nutrition_plan') }}</span>
+                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.nutrition_plan') }}</span>
                             </li>
                         </ul>
                     </div>
@@ -445,18 +445,18 @@
     <div id="contact" class="py-16 bg-white dark:bg-zinc-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">{{ __('landing.contact.title') }}</h2>
+                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">{{ __('home.contact.title') }}</h2>
                 <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-                    {{ __('landing.contact.subtitle') }}
+                    {{ __('home.contact.subtitle') }}
                 </p>
                 <p class="mt-4 max-w-2xl text-xl text-zinc-500 dark:text-zinc-400 mx-auto">
-                    {{ __('landing.contact.description') }}
+                    {{ __('home.contact.description') }}
                 </p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <!-- Contact Info -->
                 <div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-8">
-                    <h3 class="text-2xl font-bold text-zinc-900 dark:text-white mb-6">{{ __('landing.contact.visit_us') }}</h3>
+                    <h3 class="text-2xl font-bold text-zinc-900 dark:text-white mb-6">{{ __('home.contact.visit_us') }}</h3>
                     <div class="space-y-6">
                         <div class="flex items-start space-x-4">
                             <svg class="w-6 h-6 text-red-600 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -476,7 +476,7 @@
                             <svg class="w-6 h-6 text-red-600 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                             <div>
                                 <p class="font-medium text-zinc-900 dark:text-white">info@biggym.com</p>
-                                <p class="text-zinc-500 dark:text-zinc-400">{{ __('landing.contact.email_us_desc') }}</p>
+                                <p class="text-zinc-500 dark:text-zinc-400">{{ __('home.contact.email_us_desc') }}</p>
                             </div>
                         </div>
                     </div>
@@ -508,7 +508,7 @@
                 </a>
             </div>
             <p class="mt-8 text-center text-base text-zinc-400">
-                &copy; {{ date('Y') }} Big Gym. {{ __('landing.footer.rights_reserved') }}
+                &copy; {{ date('Y') }} Big Gym. {{ __('home.footer.rights_reserved') }}
             </p>
         </div>
     </footer>

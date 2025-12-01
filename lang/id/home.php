@@ -5,7 +5,7 @@ return [
         'features' => 'Fitur',
         'classes' => 'Kelas',
         'gallery' => 'Galeri',
-        'membership' => 'Keanggotaan',
+        'membership' => 'Membership',
         'contact' => 'Kontak',
         'dashboard' => 'Dashboard',
         'login' => 'Masuk',

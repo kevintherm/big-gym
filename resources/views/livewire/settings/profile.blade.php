@@ -9,14 +9,23 @@ use Livewire\Volt\Component;
 new class extends Component {
     public string $name = '';
     public string $email = '';
+    public ?string $phone = '';
+    public ?string $gender = '';
+    public ?string $birthday = '';
+    public ?string $address = '';
 
     /**
      * Mount the component.
      */
     public function mount(): void
     {
-        $this->name = Auth::user()->name;
-        $this->email = Auth::user()->email;
+        $user = Auth::user();
+        $this->name = $user->name;
+        $this->email = $user->email;
+        $this->phone = $user->phone;
+        $this->gender = $user->gender;
+        $this->birthday = $user->birthday->format("Y-m-d");
+        $this->address = $user->address;
     }
 
     /**
@@ -28,7 +37,6 @@ new class extends Component {
 
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
-
             'email' => [
                 'required',
                 'string',
@@ -37,6 +45,10 @@ new class extends Component {
                 'max:255',
                 Rule::unique(User::class)->ignore($user->id)
             ],
+            'phone' => ['nullable', 'string', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+            'birthday' => ['nullable', 'date'],
+            'gender' => ['nullable', 'in:Pria,Wanita'],
+            'address' => ['nullable', 'string', 'max:500'],
         ]);
 
         $user->fill($validated);
@@ -72,14 +84,14 @@ new class extends Component {
 <section class="w-full">
     @include('partials.settings-heading')
 
-    <x-settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
+    <x-settings.layout :heading="__('Profile')" :subheading="__('Update your profile information')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
             <flux:input wire:model="name" :label="__('Name')" type="text" required autofocus autocomplete="name" />
 
             <div>
                 <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
 
-                @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail &&! auth()->user()->hasVerifiedEmail())
+                @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && !auth()->user()->hasVerifiedEmail())
                     <div>
                         <flux:text class="mt-4">
                             {{ __('Your email address is unverified.') }}
@@ -97,6 +109,21 @@ new class extends Component {
                     </div>
                 @endif
             </div>
+
+            <flux:input wire:model="phone" :label="__('Phone')" type="text" autocomplete="tel" />
+
+            <flux:input wire:model="birthday" :label="__('Birthday')" type="date" autocomplete="bday" />
+
+            <div>
+                <flux:label>{{ __('Gender') }}</flux:label>
+                <flux:select wire:model="gender">
+                    <flux:select.option value="" disabled>{{ __('Select Gender') }}</flux:select.option>
+                    <flux:select.option value="Pria">{{ __('Male') }}</flux:select.option>
+                    <flux:select.option value="Wanita">{{ __('Female') }}</flux:select.option>
+                </flux:select>
+            </div>
+
+            <flux:textarea wire:model="address" :label="__('Address')" type="text" autocomplete="street-address" />
 
             <div class="flex items-center gap-4">
                 <div class="flex items-center justify-end">
