@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'welcome' => 'Welcome',
+    'welcome_to' => 'Welcome to',
+    'membership_status' => 'Membership Status',
+    'expires_on' => 'Expires on',
+    'monthly_goal' => 'Monthly Goal',
+    'checkins_this_month' => 'Check-ins this month',
+    'daily_checkin' => 'Daily Check-in',
+    'mark_presence' => 'Mark your presence today',
+    'days_streak' => 'Days Streak',
+    'this_month' => 'This Month',
+    'checked_in_today' => 'Checked in today!',
+    'checkin_now' => 'Check In Now',
+    'weekly_checkin' => 'Weekly Check In',
+    'checkin_frequency_chart' => 'Chart of your check-in frequency',
+    'upcoming_events' => 'Upcoming Events',
+    'events_description' => 'Exciting events you can join!',
+    'bench_press_competition' => 'Bench Press Competition',
+    'body_presentation_show' => 'Body Presentation Show',
+    'register' => 'Register',
+    'days' => [
+        'monday' => 'Mon',
+        'tuesday' => 'Tue',
+        'wednesday' => 'Wed',
+        'thursday' => 'Thu',
+        'friday' => 'Fri',
+        'saturday' => 'Sat',
+        'sunday' => 'Sun',
+    ],
+];

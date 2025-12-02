@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\CheckInController;
+use App\Http\Controllers\DashboardController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
@@ -13,17 +15,8 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
-Route::get('dashboard', function () {
-    if (Auth::user()->role === User::ROLE_ADMIN) {
-        return view('admin.dashboard');
-    }
-
-    if (! Auth::user()->hasActiveSubscription()) {
-        return redirect()->route('purchase-membership');
-    }
-
-    return view('public.dashboard');
-})->middleware(['auth', 'verified'])
+Route::get('dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified', 'check.subscription'])
     ->name('dashboard');
 
 Volt::route('purchase-membership', 'purchase-subscription')
@@ -64,3 +57,9 @@ Route::get('lang/{locale}', function ($locale) {
 
     return back();
 })->name('lang.switch');
+
+// API Routes for efficient check-in
+Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+    Route::post('/check-in', [CheckInController::class, 'store']);
+    Route::get('/check-in/status', [CheckInController::class, 'status']);
+});

@@ -53,8 +53,20 @@ class User extends Authenticatable
             ->implode('');
     }
 
+    public function readableRole() {
+        return ucfirst(strtolower(str_replace('_', '', $this->role)));
+    }
+
     public function subscriptions() {
         return $this->hasMany(Subscription::class);
+    }
+
+    public function activeSubscriptions()
+    {
+        return $this->subscriptions()
+            ->where('start_at', '<=', now())
+            ->where('expired_at', '>=', now())
+            ->get();
     }
 
     public function hasActiveSubscription(): bool
@@ -63,5 +75,25 @@ class User extends Authenticatable
             ->where('start_at', '<=', now())
             ->where('expired_at', '>=', now())
             ->exists();
+    }
+
+    public function checkIns()
+    {
+        return $this->hasMany(CheckIn::class);
+    }
+
+    public function hasCheckedInToday(): bool
+    {
+        return CheckIn::hasCheckedInToday($this->id);
+    }
+
+    public function getCheckInStreak(): int
+    {
+        return CheckIn::getStreak($this->id);
+    }
+
+    public function getMonthlyCheckIns(): int
+    {
+        return CheckIn::getMonthlyCount($this->id);
     }
 }

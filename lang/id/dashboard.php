@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'welcome' => 'Halo, selamat datang',
+    'welcome_to' => 'Selamat datang di',
+    'membership_status' => 'Status Membership',
+    'expires_on' => 'Berlaku sampai',
+    'monthly_goal' => 'Target Bulanan',
+    'checkins_this_month' => 'Check-in bulan ini',
+    'daily_checkin' => 'Check-in Harian',
+    'mark_presence' => 'Tandai kehadiranmu hari ini',
+    'days_streak' => 'Hari Berturut',
+    'this_month' => 'Bulan Ini',
+    'checked_in_today' => 'Kamu sudah check-in hari ini!',
+    'checkin_now' => 'Check-in Sekarang',
+    'weekly_checkin' => 'Check-in Mingguan',
+    'checkin_frequency_chart' => 'Grafik frekuensi check-in kamu',
+    'upcoming_events' => 'Event Mendatang',
+    'events_description' => 'Event seru yang bisa kamu ikuti!',
+    'bench_press_competition' => 'Kompetisi Bench Press',
+    'body_presentation_show' => 'Body Presentation Show',
+    'register' => 'Daftar',
+    'days' => [
+        'monday' => 'Sen',
+        'tuesday' => 'Sel',
+        'wednesday' => 'Rab',
+        'thursday' => 'Kam',
+        'friday' => 'Jum',
+        'saturday' => 'Sab',
+        'sunday' => 'Min',
+    ],
+];
