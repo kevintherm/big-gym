@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Subscription extends Model
+{
+    use SoftDeletes;
+
+    public const MEMBER_VISIT = 'visit';
+
+    public const MEMBER_STUDENT = 'student';
+
+    public const MEMBER_REGULAR = 'regular';
+
+    protected $fillable = [
+        'user_id', 'membership', 'start_at', 'expired_at',
+    ];
+
+    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public static function getPlan($plan)
+    {
+        return match ($plan) {
+            Subscription::MEMBER_VISIT => [
+                'name' => 'Visit',
+                'price' => 35000,
+                'duration' => '1 Hari',
+                'description' => 'Akses gym seharian penuh.',
+            ],
+            Subscription::MEMBER_STUDENT => [
+                'name' => 'Pelajar',
+                'price' => 150000,
+                'duration' => '1 Bulan',
+                'description' => 'Membership khusus pelajar (9AM - 5PM).',
+            ],
+            Subscription::MEMBER_REGULAR => [
+                'name' => 'Reguler',
+                'price' => 180000,
+                'duration' => '1 Bulan',
+                'description' => 'Akses full time untuk umum.',
+            ],
+            default => []
+        };
+    }
+}

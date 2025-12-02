@@ -24,7 +24,7 @@ new class extends Component {
         $this->email = $user->email;
         $this->phone = $user->phone;
         $this->gender = $user->gender;
-        $this->birthday = $user->birthday->format("Y-m-d");
+        $this->birthday = $user->birthday?->format("Y-m-d");
         $this->address = $user->address;
     }
 
@@ -45,7 +45,7 @@ new class extends Component {
                 'max:255',
                 Rule::unique(User::class)->ignore($user->id)
             ],
-            'phone' => ['nullable', 'string', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+            'phone' => ['required', 'string', 'regex:/^\+?[0-9]{10,15}$/', 'max:255', Rule::unique(User::class)],
             'birthday' => ['nullable', 'date'],
             'gender' => ['nullable', 'in:Pria,Wanita'],
             'address' => ['nullable', 'string', 'max:500'],
