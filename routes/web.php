@@ -10,6 +10,21 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
+
+// [ADMIN] Routes
+Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
+    Volt::route('events/create', 'events.create-update-event')->name('events.create');
+    Volt::route('events/{event:slug}/edit', 'events.create-update-event')->name('events.edit');
+
+    Route::prefix('members')->group(function() {
+        Volt::route('', 'members.member-list')->name('members.index');
+        Volt::route('{user}/edit', 'members.update-member')->name('members.edit');
+        Volt::route('{user}/password', 'members.change-password')->name('members.password');
+    });
+
+    Volt::route('check-ins', 'check-ins.check-in-list')->name('check-ins.index');
+});
+
 // [PUBLIC] Member Routes
 Route::middleware(['auth', 'verified'])->group(function () {
 
@@ -48,11 +63,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Volt::route('checkout/{plan}', 'checkout-subscription')
             ->name('checkout-subscription');
     });
-});
-
-Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
-    Volt::route('create-events', 'events.create-update-event')->name('events.create');
-    Volt::route('events/{event:slug}/edit', 'events.create-update-event')->name('events.edit');
 });
 
 Route::get('lang/{locale}', function ($locale) {

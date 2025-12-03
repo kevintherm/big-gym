@@ -19,6 +19,13 @@ class Subscription extends Model
         'user_id', 'membership', 'start_at', 'expired_at',
     ];
 
+    protected function casts() {
+        return [
+            'start_at' => 'datetime',
+            'expired_at' => 'datetime'
+        ];
+    }
+
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
