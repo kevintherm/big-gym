@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source '../../vendor/masmerise/livewire-toaster/resources/views/*.blade.php';
 @import '../../vendor/livewire/flux/dist/flux.css';
 
 @source '../views';

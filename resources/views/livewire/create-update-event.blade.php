@@ -63,12 +63,13 @@ new class extends Component {
         }
 
         if ($this->event) {
+            $validated = array_filter($validated);
             $this->event->update($validated);
         } else {
             Event::create($validated);
         }
 
-        return redirect()->route('events.index');
+        return redirect()->route('events.index')->success('Event saved.');
     }
 }; ?>
 
@@ -76,13 +77,36 @@ new class extends Component {
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-3xl font-bold tracking-tight">{{ $event ? 'Edit Event' : 'Create Event' }}</h1>
-            <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{{ $event ? 'Update event details.' : 'Add a new event to the calendar.' }}</p>
+            <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                {{ $event ? 'Update event details.' : 'Add a new event to the calendar.' }}
+            </p>
         </div>
         <flux:button href="{{ route('events.index') }}" variant="ghost">Back to Events</flux:button>
     </div>
 
     <form wire:submit="save"
         class="space-y-6 rounded-lg border border-neutral-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900">
+        <!-- Image -->
+        <div>
+            <label for="image" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Event
+                Image</label>
+            <flux:input type="file" wire:model="image" id="image" accept="image/*"
+                class="mt-1 block w-full text-sm text-neutral-500 file:mr-4 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/20 dark:file:text-blue-400" />
+            @error('image') <span class="text-sm text-red-600 dark:text-red-400">{{ $message }}</span> @enderror
+
+            @if ($image)
+                <div class="mt-4">
+                    <p class="mb-2 text-sm text-neutral-600 dark:text-neutral-400">New Image Preview:</p>
+                    <img src="{{ $image->temporaryUrl() }}" class="h-48 w-full rounded-lg object-cover">
+                </div>
+            @elseif ($existingImage)
+                <div class="mt-4">
+                    <p class="mb-2 text-sm text-neutral-600 dark:text-neutral-400">Current Image:</p>
+                    <img src="{{ url($existingImage) }}" class="h-48 w-full rounded-lg object-cover">
+                </div>
+            @endif
+        </div>
+
         <!-- Name -->
         <div>
             <label for="name" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Event
@@ -97,7 +121,8 @@ new class extends Component {
             <label for="description"
                 class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Description</label>
             <flux:textarea wire:model="description" id="description" rows="4"
-                class="mt-1 block w-full rounded-lg border-neutral-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white sm:text-sm"></flux:textarea>
+                class="mt-1 block w-full rounded-lg border-neutral-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white sm:text-sm">
+            </flux:textarea>
             @error('description') <span class="text-sm text-red-600 dark:text-red-400">{{ $message }}</span> @enderror
         </div>
 
@@ -119,27 +144,6 @@ new class extends Component {
                     class="mt-1 block w-full rounded-lg border-neutral-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white sm:text-sm" />
                 @error('end_at') <span class="text-sm text-red-600 dark:text-red-400">{{ $message }}</span> @enderror
             </div>
-        </div>
-
-        <!-- Image -->
-        <div>
-            <label for="image" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Event
-                Image</label>
-            <flux:input type="file" wire:model="image" id="image" accept="image/*"
-                class="mt-1 block w-full text-sm text-neutral-500 file:mr-4 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/20 dark:file:text-blue-400" />
-            @error('image') <span class="text-sm text-red-600 dark:text-red-400">{{ $message }}</span> @enderror
-
-            @if ($image)
-                <div class="mt-4">
-                    <p class="mb-2 text-sm text-neutral-600 dark:text-neutral-400">New Image Preview:</p>
-                    <img src="{{ $image->temporaryUrl() }}" class="h-48 w-full rounded-lg object-cover">
-                </div>
-            @elseif ($existingImage)
-                <div class="mt-4">
-                    <p class="mb-2 text-sm text-neutral-600 dark:text-neutral-400">Current Image:</p>
-                    <img src="{{ url($existingImage) }}" class="h-48 w-full rounded-lg object-cover">
-                </div>
-            @endif
         </div>
 
         <!-- Is Public -->

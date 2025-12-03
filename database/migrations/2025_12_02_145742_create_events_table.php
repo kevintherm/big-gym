@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('events', function (Blueprint $table) {
             $table->id();
             $table->text('image')->nullable();
+            $table->string('slug')->unique();
             $table->string('name');
             $table->boolean('is_public')->default(false);
             $table->text('description');

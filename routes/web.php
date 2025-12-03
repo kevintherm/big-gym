@@ -10,45 +10,49 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
-Route::get('dashboard', [DashboardController::class, 'index'])
-    ->middleware(['auth', 'verified', 'check.subscription'])
-    ->name('dashboard');
+// [PUBLIC] Member Routes
+Route::middleware(['auth', 'verified'])->group(function () {
 
-Volt::route('purchase-membership', 'purchase-subscription')
-    ->middleware(['auth', 'verified'])
-    ->name('purchase-membership');
+    Route::middleware('member')->group(function () {
+        Route::get('dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
 
-Volt::route('checkout/success', 'checkout-success')
-    ->middleware(['auth', 'verified'])
-    ->name('checkout.success');
+        Volt::route('events', 'event-list')->name('events.index');
+        Volt::route('events/{event:slug}', 'view-event')->name('events.show');
 
-Volt::route('checkout/{plan}', 'checkout-subscription')
-    ->middleware(['auth', 'verified'])
-    ->name('checkout-subscription');
+        Route::redirect('settings', 'settings/profile');
 
-Volt::route('events', 'event-list')->name('events.index');
-Volt::route('events/{event}', 'view-event')->name('events.show');
+        Volt::route('settings/profile', 'settings.profile')->name('profile.edit');
+        Volt::route('settings/password', 'settings.password')->name('user-password.edit');
+        Volt::route('settings/appearance', 'settings.appearance')->name('appearance.edit');
 
-Route::middleware(['auth'])->group(function () {
-    Route::redirect('settings', 'settings/profile');
+        Volt::route('settings/two-factor', 'settings.two-factor')
+            ->middleware(
+                when(
+                    Features::canManageTwoFactorAuthentication()
+                        && Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword'),
+                    ['password.confirm'],
+                    [],
+                ),
+            )
+            ->name('two-factor.show');
+    });
 
-    Volt::route('settings/profile', 'settings.profile')->name('profile.edit');
-    Volt::route('settings/password', 'settings.password')->name('user-password.edit');
-    Volt::route('settings/appearance', 'settings.appearance')->name('appearance.edit');
+    Route::middleware('non-member')->group(function () {
+        Volt::route('purchase-membership', 'purchase-subscription')
+            ->name('purchase-membership');
 
-    Volt::route('settings/two-factor', 'settings.two-factor')
-        ->middleware(
-            when(
-                Features::canManageTwoFactorAuthentication()
-                && Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword'),
-                ['password.confirm'],
-                [],
-            ),
-        )
-        ->name('two-factor.show');
+        Volt::route('checkout/success', 'checkout-success')
+            ->name('checkout.success');
 
+        Volt::route('checkout/{plan}', 'checkout-subscription')
+            ->name('checkout-subscription');
+    });
+});
+
+Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
     Volt::route('create-events', 'create-update-event')->name('events.create');
-    Volt::route('events/{event}/edit', 'create-update-event')->name('events.edit');
+    Volt::route('events/{event:slug}/edit', 'create-update-event')->name('events.edit');
 });
 
 Route::get('lang/{locale}', function ($locale) {

@@ -17,7 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         
         $middleware->alias([
             'role' => \App\Http\Middleware\Role::class,
-            'check.subscription' => \App\Http\Middleware\CheckSubscription::class,
+            'member' => \App\Http\Middleware\Member::class,
+            'non-member' => \App\Http\Middleware\NonMember::class
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

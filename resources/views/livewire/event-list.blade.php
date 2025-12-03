@@ -5,6 +5,7 @@ use App\Models\Event;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Masmerise\Toaster\Toaster;
 
 new class extends Component {
     
@@ -32,13 +33,15 @@ new class extends Component {
 
     public function delete($id)
     {
-        $event = Event::findOrFail($id);
-
         if (Auth::user()->role !== User::ROLE_ADMIN) {
             abort(403);
         }
 
+        $event = Event::findOrFail($id);
+
         $event->delete();
+
+        Toaster::info('Event deleted.');
     }
 }; ?>
 
