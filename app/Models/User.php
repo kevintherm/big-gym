@@ -52,7 +52,7 @@ class User extends Authenticatable
         return Str::of($this->name)
             ->explode(' ')
             ->take(2)
-            ->map(fn ($word) => Str::substr($word, 0, 1))
+            ->map(fn($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
 
@@ -90,6 +90,18 @@ class User extends Authenticatable
     public function checkIns()
     {
         return $this->hasMany(CheckIn::class);
+    }
+
+    public function scopeMembers(Builder $query)
+    {
+        return $query->where('role', User::ROLE_PUBLIC);
+    }
+
+    public function scopeActiveSubscriptions(Builder $query)
+    {
+        return $query->with('subscriptions')->whereHas('subscriptions', function(Builder $q) {
+            return $q->where('start_at', '<=', now())->where('expired_at', '>=', now());
+        });
     }
 
     public function hasCheckedInToday(): bool

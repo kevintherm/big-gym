@@ -6,17 +6,12 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
-
-
 // [ADMIN] Routes
 Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
     Volt::route('events/create', 'events.create-update-event')->name('events.create');
     Volt::route('events/{event:slug}/edit', 'events.create-update-event')->name('events.edit');
 
-    Route::prefix('members')->group(function() {
+    Route::prefix('members')->group(function () {
         Volt::route('', 'members.member-list')->name('members.index');
         Volt::route('{user}/edit', 'members.update-member')->name('members.edit');
         Volt::route('{user}/password', 'members.change-password')->name('members.password');
@@ -45,7 +40,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->middleware(
                 when(
                     Features::canManageTwoFactorAuthentication()
-                        && Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword'),
+                    && Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword'),
                     ['password.confirm'],
                     [],
                 ),
@@ -63,6 +58,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Volt::route('checkout/{plan}', 'checkout-subscription')
             ->name('checkout-subscription');
     });
+});
+
+Route::middleware('guest')->group(function () {
+
+    Route::get('/', function () {
+        return view('home');
+    })->name('home');
+
 });
 
 Route::get('lang/{locale}', function ($locale) {

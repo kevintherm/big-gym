@@ -12,6 +12,8 @@ new class extends Component {
 
     public $search = '';
     public $date = '';
+    public $sortBy = 'created_at';
+    public $sortDirection = 'desc';
     
     public function rendering(View $view): void
     {
@@ -22,8 +24,15 @@ new class extends Component {
     {
         if (!Auth::user()->isAdmin()) return abort(403);
 
-        $query = CheckIn::with('user')
-            ->orderBy('created_at', 'desc');
+        $query = CheckIn::with('user');
+
+        if ($this->sortBy === 'user.name') {
+            $query->join('users', 'check_ins.user_id', '=', 'users.id')
+                  ->select('check_ins.*')
+                  ->orderBy('users.name', $this->sortDirection);
+        } else {
+            $query->orderBy($this->sortBy, $this->sortDirection);
+        }
 
         if ($this->search) {
             $query->whereHas('user', function ($q) {
@@ -39,6 +48,16 @@ new class extends Component {
         return [
             'checkIns' => $query->paginate(20)
         ];
+    }
+
+    public function setSort($field)
+    {
+        if ($this->sortBy === $field) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $field;
+            $this->sortDirection = 'asc';
+        }
     }
 
     public function updatingSearch()
@@ -82,14 +101,29 @@ new class extends Component {
             <table class="min-w-full divide-y divide-neutral-200 dark:divide-neutral-700">
                 <thead class="bg-neutral-50 dark:bg-neutral-800">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                            Member
+                        <th class="cursor-pointer px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-300">
+                            <button type="button" wire:click="setSort('user.name')" class="flex items-center gap-1">
+                                Member
+                                @if($sortBy === 'user.name')
+                                    <span>{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @endif
+                            </button>
                         </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                            Date
+                        <th class="cursor-pointer px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-300">
+                            <button type="button" wire:click="setSort('date')" class="flex items-center gap-1">
+                                Date
+                                @if($sortBy === 'date')
+                                    <span>{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @endif
+                            </button>
                         </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                            Time
+                        <th class="cursor-pointer px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-300">
+                            <button type="button" wire:click="setSort('created_at')" class="flex items-center gap-1">
+                                Time
+                                @if($sortBy === 'created_at')
+                                    <span>{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @endif
+                            </button>
                         </th>
                         <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                             Streak
