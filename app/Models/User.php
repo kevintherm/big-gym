@@ -13,7 +13,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use SoftDeletes, HasFactory, Notifiable, TwoFactorAuthenticatable;
+    use HasFactory, Notifiable, SoftDeletes, TwoFactorAuthenticatable;
 
     protected $fillable = [
         'name',
@@ -22,7 +22,7 @@ class User extends Authenticatable
         'password',
         'birthday',
         'address',
-        'gender'
+        'gender',
     ];
 
     protected $hidden = [
@@ -42,6 +42,7 @@ class User extends Authenticatable
     }
 
     public const ROLE_ADMIN = '_ADMIN_';
+
     public const ROLE_PUBLIC = '_PUBLIC_';
 
     public function initials(): string
@@ -53,11 +54,18 @@ class User extends Authenticatable
             ->implode('');
     }
 
-    public function readableRole() {
+    public function readableRole()
+    {
         return ucfirst(strtolower(str_replace('_', '', $this->role)));
     }
 
-    public function subscriptions() {
+    public function isAdmin()
+    {
+        return $this->role == self::ROLE_ADMIN;
+    }
+
+    public function subscriptions()
+    {
         return $this->hasMany(Subscription::class);
     }
 
@@ -95,5 +103,10 @@ class User extends Authenticatable
     public function getMonthlyCheckIns(): int
     {
         return CheckIn::getMonthlyCount($this->id);
+    }
+
+    public function events()
+    {
+        return $this->belongsToMany(Event::class, 'event_users');
     }
 }

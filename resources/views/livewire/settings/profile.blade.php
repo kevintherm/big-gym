@@ -45,11 +45,15 @@ new class extends Component {
                 'max:255',
                 Rule::unique(User::class)->ignore($user->id)
             ],
-            'phone' => ['required', 'string', 'regex:/^\+?[0-9]{10,15}$/', 'max:255', Rule::unique(User::class)],
+            'phone' => ['required', 'string', 'regex:/^\+?[0-9]{10,15}$/', 'max:255', Rule::unique(User::class)->ignore($user->id)],
             'birthday' => ['nullable', 'date'],
             'gender' => ['nullable', 'in:Pria,Wanita'],
             'address' => ['nullable', 'string', 'max:500'],
         ]);
+
+        if (isset($validated['birthday']) && empty($validated['birthday'])) {
+            unset($validated['birthday']);
+        }
 
         $user->fill($validated);
 

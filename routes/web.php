@@ -2,14 +2,9 @@
 
 use App\Http\Controllers\Api\CheckInController;
 use App\Http\Controllers\DashboardController;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
-
-Route::get('/test', function () {
-    return Auth::user();
-});
 
 Route::get('/', function () {
     return view('home');
@@ -31,6 +26,9 @@ Volt::route('checkout/{plan}', 'checkout-subscription')
     ->middleware(['auth', 'verified'])
     ->name('checkout-subscription');
 
+Volt::route('events', 'event-list')->name('events.index');
+Volt::route('events/{event}', 'view-event')->name('events.show');
+
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
 
@@ -48,6 +46,9 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
+
+    Volt::route('create-events', 'create-update-event')->name('events.create');
+    Volt::route('events/{event}/edit', 'create-update-event')->name('events.edit');
 });
 
 Route::get('lang/{locale}', function ($locale) {
