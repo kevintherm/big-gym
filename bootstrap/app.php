@@ -15,6 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\SetLocale::class,
         ]);
         
+        // Exclude payment webhook from CSRF verification
+        $middleware->validateCsrfTokens(except: [
+            'webhook/payment',
+        ]);
+        
         $middleware->alias([
             'role' => \App\Http\Middleware\Role::class,
             'member' => \App\Http\Middleware\Member::class,

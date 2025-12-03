@@ -123,4 +123,9 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Event::class, 'event_users')->withTimestamps();
     }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
 }

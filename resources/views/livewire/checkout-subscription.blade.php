@@ -21,7 +21,34 @@ new class extends Component {
     public function processPayment()
     {
         $user = Auth::user();
+        
+        // Create order
+        $order = \App\Models\Order::create([
+            'user_id' => $user->id,
+            'invoice_number' => \App\Models\Order::generateInvoiceNumber(),
+            'status' => \App\Enums\OrderStatus::Unpaid,
+            'amount' => $this->planDetails['price'],
+            'payload' => [
+                'plan' => $this->plan,
+                'plan_name' => $this->planDetails['name'],
+                'duration' => $this->planDetails['duration'],
+                'description' => $this->planDetails['description'],
+            ],
+        ]);
 
+        // TODO: Integrate with payment gateway (Midtrans, Xendit, etc.)
+        // For now, we'll simulate payment and redirect to success
+        // In production, you would:
+        // 1. Create payment request to gateway
+        // 2. Get payment URL/QR code
+        // 3. Redirect user to payment page
+        // 4. Handle callback/webhook to update order status
+        // 5. Create subscription when payment is confirmed
+
+        // Simulate payment success (remove this in production)
+        $order->markAsPaid();
+        
+        // Create subscription after payment
         $expiredAt = match ($this->plan) {
             Subscription::MEMBER_VISIT => now()->addDay(),
             default => now()->addMonth(),
@@ -34,7 +61,7 @@ new class extends Component {
             'expired_at' => $expiredAt,
         ]);
 
-        $this->redirect(route('checkout.success'), navigate: true);
+        $this->redirect(route('checkout.success', ['order' => $order->id]), navigate: true);
     }
 }; ?>
 

@@ -8,6 +8,8 @@ use Livewire\Volt\Volt;
 
 // [ADMIN] Routes
 Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
+    Volt::route('admin/dashboard', 'admin.dashboard')->name('admin.dashboard');
+    
     Volt::route('events/create', 'events.create-update-event')->name('events.create');
     Volt::route('events/{event:slug}/edit', 'events.create-update-event')->name('events.edit');
 
@@ -18,6 +20,7 @@ Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
     });
 
     Volt::route('check-ins', 'check-ins.check-in-list')->name('check-ins.index');
+    Volt::route('orders', 'admin.order-list')->name('orders.index');
 });
 
 // [PUBLIC] Member Routes
@@ -81,3 +84,7 @@ Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
     Route::post('/check-in', [CheckInController::class, 'store']);
     Route::get('/check-in/status', [CheckInController::class, 'status']);
 });
+
+// Payment Gateway Webhook (should be excluded from CSRF verification)
+Route::post('/webhook/payment', [\App\Http\Controllers\PaymentWebhookController::class, 'handle'])
+    ->name('payment.webhook');
