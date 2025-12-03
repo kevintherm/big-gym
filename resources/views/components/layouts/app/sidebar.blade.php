@@ -14,6 +14,11 @@
             <flux:navlist variant="outline">
                 <flux:navlist.group :heading="__('Platform')" class="grid">
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
+                    
+                    @if (Auth::user()->isAdmin())
+                    <flux:navlist.item icon="users" :href="route('events.index')" :current="request()->routeIs('events.index')" wire:navigate>{{ __('Members') }}</flux:navlist.item>
+                    @endif
+                    
                     <flux:navlist.item icon="calendar" :href="route('events.index')" :current="request()->routeIs('events.index')" wire:navigate>{{ __('Events') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>

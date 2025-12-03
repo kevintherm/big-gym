@@ -17,8 +17,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        Volt::route('events', 'event-list')->name('events.index');
-        Volt::route('events/{event:slug}', 'view-event')->name('events.show');
+        Volt::route('events', 'events.event-list')->name('events.index');
+        Volt::route('events/{event:slug}', 'events.view-event')->name('events.show');
 
         Route::redirect('settings', 'settings/profile');
 
@@ -51,8 +51,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
-    Volt::route('create-events', 'create-update-event')->name('events.create');
-    Volt::route('events/{event:slug}/edit', 'create-update-event')->name('events.edit');
+    Volt::route('create-events', 'events.create-update-event')->name('events.create');
+    Volt::route('events/{event:slug}/edit', 'events.create-update-event')->name('events.edit');
 });
 
 Route::get('lang/{locale}', function ($locale) {
