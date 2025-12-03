@@ -4,6 +4,7 @@ use Livewire\Volt\Component;
 use App\Models\User;
 use App\Models\CheckIn;
 use App\Models\Subscription;
+use App\Models\EventUser;
 
 new class extends Component {
 
@@ -17,10 +18,19 @@ new class extends Component {
     {
         $this->activities = collect();
 
-        // Register Event
+        EventUser::whereToday('created_at')->with(['event', 'user'])
+            ->take(5)->get()->each(function ($e) {
+                $this->activities->push((object) [
+                    'color' => $this->colors[strlen($e->user->name) % count($this->colors)],
+                    'initials' => $e->user->initials(),
+                    'name' => $e->user->name,
+                    'text' => 'Registered into ' . $e->event->name,
+                    'when' => $e->created_at
+                ]);
+            });
 
         CheckIn::whereToday('created_at')
-            ->take(5)->each(function ($checkIn) {
+            ->take(5)->get()->each(function ($checkIn) {
                 $this->activities->push((object) [
                     'color' => $this->colors[strlen($checkIn->user->name) % count($this->colors)],
                     'initials' => $checkIn->user->initials(),
@@ -31,7 +41,7 @@ new class extends Component {
             });
 
         Subscription::whereToday('created_at')
-            ->take(5)->each(function ($sub) {
+            ->take(5)->get()->each(function ($sub) {
                 $this->activities->push((object) [
                     'color' => $this->colors[strlen($sub->user->name) % count($this->colors)],
                     'initials' => $sub->user->initials(),
@@ -43,7 +53,7 @@ new class extends Component {
 
         User::whereToday('created_at')
             ->members()
-            ->take(5)->each(function ($user) {
+            ->take(5)->get()->each(function ($user) {
                 $this->activities->push((object) [
                     'color' => $this->colors[strlen($user->name) % count($this->colors)],
                     'initials' => $user->initials(),

@@ -23,7 +23,7 @@ class Event extends Model
 
     public function users()
     {
-        return $this->belongsToMany(User::class, 'event_users');
+        return $this->belongsToMany(User::class, 'event_users')->withTimestamps();
     }
 
     public static function boot()
