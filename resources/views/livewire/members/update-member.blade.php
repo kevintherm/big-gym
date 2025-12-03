@@ -87,6 +87,8 @@ new class extends Component {
                     'expired_at' => $this->subscription_end,
                 ]);
             }
+        } else {
+            $this->user->subscriptions()->delete();
         }
 
         Toaster::success('Member updated successfully.');
