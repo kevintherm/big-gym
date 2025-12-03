@@ -22,7 +22,7 @@ new class extends Component {
 
     <div class="divide-y divide-neutral-200 dark:divide-neutral-700">
         @forelse($events as $event)
-            <div class="flex items-center justify-between p-6 hover:bg-neutral-50 dark:hover:bg-neutral-800">
+            <div class="flex items-center justify-between p-6 hover:bg-neutral-50 dark:hover:bg-neutral-800 gap-4">
                 <div class="flex items-center gap-6">
                     @if ($event->image)
                         <img src="{{ url($event->image) }}" alt="{{ $event->name }}" class="w-12 h-12 object-cover rounded-lg">

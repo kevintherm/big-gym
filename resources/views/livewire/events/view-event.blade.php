@@ -113,6 +113,44 @@ new class extends Component {
                 Register
             </flux:button>
         @endif
+    @else
+        <!-- Admin: Display Registered Participants -->
+        <div class="rounded-lg border border-neutral-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900">
+            <div class="mb-4 flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Registered Participants</h2>
+                <span class="rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-800 dark:bg-blue-900 dark:text-blue-300">
+                    {{ $event->users()->count() }} {{ Str::plural('participant', $event->users()->count()) }}
+                </span>
+            </div>
+
+            @if($event->users()->count() > 0)
+                <div class="divide-y divide-neutral-200 dark:divide-neutral-700">
+                    @foreach($event->users as $participant)
+                        <div class="flex items-center justify-between py-3">
+                            <div class="flex items-center gap-3">
+                                <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-600 dark:bg-blue-900 dark:text-blue-300">
+                                    {{ $participant->initials() }}
+                                </div>
+                                <div>
+                                    <div class="font-medium text-neutral-900 dark:text-neutral-100">{{ $participant->name }}</div>
+                                    <div class="text-sm text-neutral-500 dark:text-neutral-400">{{ $participant->email }}</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-neutral-500 dark:text-neutral-400">
+                                {{ $participant->pivot->created_at->diffForHumans() }}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="flex flex-col items-center justify-center py-8">
+                    <div class="flex size-12 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-800">
+                        <span class="text-2xl">👥</span>
+                    </div>
+                    <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400">No participants registered yet</p>
+                </div>
+            @endif
+        </div>
     @endif
 
 </div>

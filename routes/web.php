@@ -8,7 +8,6 @@ use Livewire\Volt\Volt;
 
 // [ADMIN] Routes
 Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
-    Volt::route('admin/dashboard', 'admin.dashboard')->name('admin.dashboard');
     
     Volt::route('events/create', 'events.create-update-event')->name('events.create');
     Volt::route('events/{event:slug}/edit', 'events.create-update-event')->name('events.edit');
@@ -20,13 +19,17 @@ Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
     });
 
     Volt::route('check-ins', 'check-ins.check-in-list')->name('check-ins.index');
-    Volt::route('orders', 'admin.order-list')->name('orders.index');
+    Volt::route('orders', 'orders.order-list')->name('orders.index');
 });
 
 // [PUBLIC] Member Routes
 Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::middleware('member')->group(function () {
+        Volt::route('orders/{order:invoice_number}', 'orders.view-order')
+            ->name('orders.show');
+
+
         Route::get('dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
@@ -54,9 +57,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware('non-member')->group(function () {
         Volt::route('purchase-membership', 'purchase-subscription')
             ->name('purchase-membership');
-
-        Volt::route('checkout/success', 'checkout-success')
-            ->name('checkout.success');
 
         Volt::route('checkout/{plan}', 'checkout-subscription')
             ->name('checkout-subscription');

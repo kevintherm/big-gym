@@ -61,7 +61,7 @@ new class extends Component {
             'expired_at' => $expiredAt,
         ]);
 
-        $this->redirect(route('checkout.success', ['order' => $order->id]), navigate: true);
+        $this->redirect(route('orders.show', $order), navigate: true);
     }
 }; ?>
 
