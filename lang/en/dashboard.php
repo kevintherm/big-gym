@@ -4,6 +4,8 @@ return [
     'welcome' => 'Welcome',
     'welcome_to' => 'Welcome to',
     'membership_status' => 'Membership Status',
+    'join_wa_group' => 'Join Whatsapp Group!',
+    'active_members' => 'Active Members!',
     'expires_on' => 'Expires on',
     'monthly_goal' => 'Monthly Goal',
     'checkins_this_month' => 'Check-ins this month',

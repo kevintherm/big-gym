@@ -4,6 +4,8 @@ return [
     'welcome' => 'Halo, selamat datang',
     'welcome_to' => 'Selamat datang di',
     'membership_status' => 'Status Membership',
+    'join_wa_group' => 'Join Whatsapp Group!',
+    'active_members' => 'Member Aktif!',
     'expires_on' => 'Berlaku sampai',
     'monthly_goal' => 'Target Bulanan',
     'checkins_this_month' => 'Check-in bulan ini',

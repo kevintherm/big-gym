@@ -37,7 +37,7 @@
                             </div>
                         </div>
                     </div>
-
+                    
                     <!-- Monthly Goal -->
                     <div class="rounded-lg border border-neutral-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900">
                         <div class="flex items-center justify-between">
@@ -55,6 +55,27 @@
                             </div>
                         </div>
                     </div>
+
+                    {{-- Whatsapp Group --}}
+                    <div class="rounded-lg border border-neutral-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-neutral-600 dark:text-neutral-400">{{ __('dashboard.join_wa_group') }}</p>
+                                <flux:link href="{{ env('WHATSAPP_GROUP') }}" target="_blank" class="mt-2 text-2xl font-bold text-green-600 dark:text-green-400">
+                                    Join
+                                </flux:link>
+                                <p class="mt-1 text-xs text-neutral-600 dark:text-neutral-400">500 {{ __('dashboard.active_members') }}</p>
+                            </div>
+                            <div class="flex size-12 items-center justify-center rounded-lg bg-green-100 dark:bg-green-900">
+                                <svg class="size-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>

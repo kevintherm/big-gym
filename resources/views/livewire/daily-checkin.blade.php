@@ -38,25 +38,25 @@ new class extends Component {
     }
 }; ?>
 
-<div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
+<div class="bg-white dark:bg-neutral-900 rounded-lg border border-neutral-200 dark:border-neutral-800 p-6">
     <div class="flex items-center justify-between mb-6">
         <div>
-            <h3 class="text-lg font-semibold text-zinc-900 dark:text-white">{{ __('dashboard.daily_checkin') }}</h3>
-            <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('dashboard.mark_presence') }}</p>
+            <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">{{ __('dashboard.daily_checkin') }}</h3>
+            <p class="text-sm text-neutral-500 dark:text-neutral-400">{{ __('dashboard.mark_presence') }}</p>
         </div>
-        <div class="text-2xl">💪</div>
+        <div class="text-2xl">🔥</div>
     </div>
 
     <div class="space-y-4">
         <!-- Check-in Stats -->
         <div class="grid grid-cols-2 gap-4">
-            <div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-4 text-center">
+            <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 text-center">
                 <p class="text-2xl font-bold text-orange-600 dark:text-orange-400">{{ $streak }}</p>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400">{{ __('dashboard.days_streak') }}</p>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">{{ __('dashboard.days_streak') }}</p>
             </div>
-            <div class="bg-zinc-50 dark:bg-zinc-800 rounded-lg p-4 text-center">
+            <div class="bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 text-center">
                 <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">{{ $monthlyCheckIns }}</p>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400">{{ __('dashboard.this_month') }}</p>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">{{ __('dashboard.this_month') }}</p>
             </div>
         </div>
 
