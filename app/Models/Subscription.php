@@ -56,6 +56,15 @@ class Subscription extends Model
         };
     }
 
+    public static function getPlans(): array
+    {
+        return [
+            self::MEMBER_VISIT => self::getPlan(self::MEMBER_VISIT),
+            self::MEMBER_STUDENT => self::getPlan(self::MEMBER_STUDENT),
+            self::MEMBER_REGULAR => self::getPlan(self::MEMBER_REGULAR),
+        ];
+    }
+
     /**
      * Create subscription after successful payment
      * 

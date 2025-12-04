@@ -8,7 +8,7 @@ use Livewire\Volt\Volt;
 
 // [ADMIN] Routes
 Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
-    
+
     Volt::route('events/create', 'events.create-update-event')->name('events.create');
     Volt::route('events/{event:slug}/edit', 'events.create-update-event')->name('events.edit');
 
@@ -52,20 +52,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
             )
             ->name('two-factor.show');
     });
+});
 
-    Route::middleware('non-member')->group(function () {
-        Volt::route('purchase-membership', 'purchase-subscription')
-            ->name('purchase-membership');
+Route::middleware('non-member')->group(function () {
+    Volt::route('purchase-membership', 'purchase-subscription')
+        ->name('purchase-membership');
 
-        Volt::route('checkout/{plan}', 'checkout-subscription')
-            ->name('checkout-subscription');
-    });
+    Volt::route('checkout/{plan}', 'checkout-subscription')
+        ->name('checkout-subscription');
 });
 
 Route::middleware('guest')->group(function () {
 
     Route::get('/', function () {
-        return view('home');
+        return view('home', [
+            'plans' => \App\Models\Subscription::getPlans()
+        ]);
     })->name('home');
 
 });

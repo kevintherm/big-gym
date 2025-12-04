@@ -335,108 +335,49 @@
                 </p>
             </div>
             <div class="mt-12 space-y-4 sm:mt-16 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-6 lg:max-w-4xl lg:mx-auto xl:max-w-none xl:mx-0 xl:grid-cols-3">
-                <!-- Basic Plan -->
-                <div class="border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-sm divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-900">
-                    <div class="p-6">
-                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('home.pricing.basic.name') }}</h2>
-                        <p class="mt-4">
-                            <span class="text-4xl font-extrabold text-zinc-900 dark:text-white">$29</span>
-                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.month') }}</span>
-                        </p>
-                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.basic.desc') }}</p>
-                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-zinc-800 border border-zinc-800 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 transition">{{ __('home.pricing.basic.cta') }}</a>
+                @foreach($plans as $key => $plan)
+                    <div class="border {{ $key === \App\Models\Subscription::MEMBER_REGULAR ? 'border-red-500 relative' : 'border-zinc-200 dark:border-zinc-800' }} rounded-lg shadow-sm divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-900">
+                        @if($key === \App\Models\Subscription::MEMBER_REGULAR)
+                            <div class="absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full uppercase tracking-wide">{{ __('home.pricing.pro.popular') }}</div>
+                        @endif
+                        <div class="p-6">
+                            <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ $plan['name'] }}</h2>
+                            <p class="mt-4">
+                                <span class="text-4xl font-extrabold text-zinc-900 dark:text-white">Rp {{ number_format($plan['price'], 0, ',', '.') }}</span>
+                                <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">/ {{ $plan['duration'] }}</span>
+                            </p>
+                            <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ $plan['description'] }}</p>
+                            <a href="{{ route('checkout-subscription', $key) }}" class="mt-8 block w-full {{ $key === \App\Models\Subscription::MEMBER_REGULAR ? 'bg-red-600 border-red-600 hover:bg-red-700' : 'bg-zinc-800 border-zinc-800 hover:bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600' }} border rounded-md py-2 text-sm font-semibold text-white text-center transition">
+                                {{ __('home.nav.join_now') }}
+                            </a>
+                        </div>
+                        <div class="pt-6 pb-8 px-6">
+                            <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('home.pricing.whats_included') }}</h3>
+                            <ul class="mt-6 space-y-4">
+                                <li class="flex space-x-3">
+                                    <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.gym_access') }}</span>
+                                </li>
+                                <li class="flex space-x-3">
+                                    <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.locker_access') }}</span>
+                                </li>
+                                @if($key !== \App\Models\Subscription::MEMBER_VISIT)
+                                    <li class="flex space-x-3">
+                                        <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                        <span class="text-sm text-zinc-500 dark:text-zinc-400">Member Card</span>
+                                    </li>
+                                @endif
+                            </ul>
+                        </div>
                     </div>
-                    <div class="pt-6 pb-8 px-6">
-                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('home.pricing.whats_included') }}</h3>
-                        <ul class="mt-6 space-y-4">
-                            <li class="flex space-x-3">
-                                <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.gym_access') }}</span>
-                            </li>
-                            <li class="flex space-x-3">
-                                <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.locker_access') }}</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Pro Plan -->
-                <div class="border border-red-500 rounded-lg shadow-md divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-900 relative">
-                    <div class="absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 bg-red-600 text-white text-xs font-bold rounded-full uppercase tracking-wide">{{ __('home.pricing.pro.popular') }}</div>
-                    <div class="p-6">
-                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('home.pricing.pro.name') }}</h2>
-                        <p class="mt-4">
-                            <span class="text-4xl font-extrabold text-zinc-900 dark:text-white">$49</span>
-                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.month') }}</span>
-                        </p>
-                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.pro.desc') }}</p>
-                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-red-600 border border-red-600 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-red-700 transition">{{ __('home.pricing.pro.cta') }}</a>
-                    </div>
-                    <div class="pt-6 pb-8 px-6">
-                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('home.pricing.whats_included') }}</h3>
-                        <ul class="mt-6 space-y-4">
-                            <li class="flex space-x-3">
-                                <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.24_7_access') }}</span>
-                            </li>
-                            <li class="flex space-x-3">
-                                <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.all_classes') }}</span>
-                            </li>
-                            <li class="flex space-x-3">
-                                <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.guest_pass') }}</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Elite Plan -->
-                <div class="border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-sm divide-y divide-zinc-200 dark:divide-zinc-800 bg-white dark:bg-zinc-900">
-                    <div class="p-6">
-                        <h2 class="text-lg leading-6 font-medium text-zinc-900 dark:text-white">{{ __('home.pricing.elite.name') }}</h2>
-                        <p class="mt-4">
-                            <span class="text-4xl font-extrabold text-zinc-900 dark:text-white">$89</span>
-                            <span class="text-base font-medium text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.month') }}</span>
-                        </p>
-                        <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.elite.desc') }}</p>
-                        <a href="{{ route('register') }}" class="mt-8 block w-full bg-zinc-800 border border-zinc-800 rounded-md py-2 text-sm font-semibold text-white text-center hover:bg-zinc-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 transition">{{ __('home.pricing.elite.cta') }}</a>
-                    </div>
-                    <div class="pt-6 pb-8 px-6">
-                        <h3 class="text-xs font-medium text-zinc-900 dark:text-white tracking-wide uppercase">{{ __('home.pricing.whats_included') }}</h3>
-                        <ul class="mt-6 space-y-4">
-                            <li class="flex space-x-3">
-                                <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.everything_pro') }}</span>
-                            </li>
-                            <li class="flex space-x-3">
-                                <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.personal_training') }}</span>
-                            </li>
-                            <li class="flex space-x-3">
-                                <svg class="flex-shrink-0 h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span class="text-sm text-zinc-500 dark:text-zinc-400">{{ __('home.pricing.features.nutrition_plan') }}</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </div>

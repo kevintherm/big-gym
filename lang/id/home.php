@@ -64,7 +64,7 @@ return [
         ],
         'pro' => [
             'name' => 'Pelajar',
-            'popular' => 'Hemat Pelajar',
+            'popular' => 'Populer',
             'desc' => 'Buat yang lagi serius ngejar progress tapi masih budget terbatas.',
             'cta' => 'Ambil Pro',
         ],
