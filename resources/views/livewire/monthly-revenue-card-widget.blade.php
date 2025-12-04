@@ -22,7 +22,7 @@ new class extends Component {
         $currMonthCount = Order::where('created_at', '>=', $currMonth)->sum('amount');
         $lastMonthCount = Order::whereBetween('created_at', [$lastMonth, $currMonth])->sum('amount');
 
-        $this->diffLastMonth = $lastMonthCount === 0 ? 100 :($currMonthCount - $lastMonthCount) / $lastMonthCount * 100;
+        $this->diffLastMonth = $lastMonthCount === 0 ? 0 :($currMonthCount - $lastMonthCount) / $lastMonthCount * 100;
     }
 
 }; ?>

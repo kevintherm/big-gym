@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Enums\OrderStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use App\Models\Subscription;
 
 new class extends Component {
     use WithPagination;
@@ -68,9 +69,45 @@ new class extends Component {
     {
         $this->resetPage();
     }
+
+    public function approveOrder($orderId)
+    {
+        $order = Order::findOrFail($orderId);
+        $order->markAsPaid();
+        
+        Subscription::createSubscription($order);
+        
+        session()->flash('message', 'Order approved and membership activated.');
+    }
+
+    public function rejectOrder($orderId)
+    {
+        $order = Order::findOrFail($orderId);
+        
+        // Only reject unpaid manual payments
+        if ($order->status === OrderStatus::Unpaid && $order->payment_method === 2) {
+            $order->delete(); // Soft delete
+            session()->flash('message', 'Order rejected. User can checkout again with new order.');
+        }
+    }
 }; ?>
 
 <div class="space-y-6">
+    @if (session('message'))
+        <div class="rounded-lg bg-green-50 p-4 dark:bg-green-950/20">
+            <div class="flex">
+                <div class="shrink-0">
+                    <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-green-800 dark:text-green-200">{{ session('message') }}</p>
+                </div>
+            </div>
+        </div>
+    @endif
+
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
             <h1 class="text-3xl font-bold tracking-tight">Orders</h1>
@@ -94,6 +131,8 @@ new class extends Component {
                 <flux:select.option value="">All Status</flux:select.option>
                 <flux:select.option value="Unpaid">Unpaid</flux:select.option>
                 <flux:select.option value="Paid">Paid</flux:select.option>
+                <flux:select.option value="Rejected">Rejected</flux:select.option>
+                <flux:select.option value="Cancelled">Cancelled</flux:select.option>
             </flux:select>
         </div>
     </div>
@@ -134,6 +173,9 @@ new class extends Component {
                         <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                             Status
                         </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                            Payment
+                        </th>
                         <th class="cursor-pointer px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-300">
                             <button type="button" wire:click="setSort('created_at')" class="flex items-center gap-1">
                                 Date
@@ -141,6 +183,9 @@ new class extends Component {
                                     <span>{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
                                 @endif
                             </button>
+                        </th>
+                        <th class="px-6 py-3 text-right text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                            Actions
                         </th>
                     </tr>
                 </thead>
@@ -169,23 +214,45 @@ new class extends Component {
                                 Rp {{ number_format($order->amount, 0, ',', '.') }}
                             </td>
                             <td class="whitespace-nowrap px-6 py-4">
-                                @if($order->status === \App\Enums\OrderStatus::Paid)
+                                @if($order->status === OrderStatus::Paid)
                                     <span class="inline-flex rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold leading-5 text-green-800 dark:bg-green-900 dark:text-green-300">
                                         Paid
                                     </span>
-                                @else
+                                @elseif($order->status === OrderStatus::Unpaid)
                                     <span class="inline-flex rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-semibold leading-5 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300">
                                         Unpaid
                                     </span>
+                                @elseif($order->status === OrderStatus::Rejected)
+                                    <span class="inline-flex rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold leading-5 text-red-800 dark:bg-red-900 dark:text-red-300">
+                                        Rejected
+                                    </span>
+                                @elseif($order->status === OrderStatus::Cancelled)
+                                    <span class="inline-flex rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold leading-5 text-gray-800 dark:bg-gray-900 dark:text-gray-300">
+                                        Cancelled
+                                    </span>
                                 @endif
+                            </td>
+                            <td class="whitespace-nowrap px-6 py-4">
+                                <div class="text-xs">
+                                    @if($order->payment_method === 1)
+                                        <span class="text-neutral-600 dark:text-neutral-400">Auto</span>
+                                    @else
+                                        <span class="font-medium text-amber-600 dark:text-amber-400">Manual</span>
+                                    @endif
+                                </div>
                             </td>
                             <td class="whitespace-nowrap px-6 py-4 text-sm text-neutral-500 dark:text-neutral-400">
                                 {{ $order->created_at->format('d M Y, H:i') }}
                             </td>
+                            <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
+                                <div class="flex items-center justify-end gap-2">
+                                    <flux:button href="{{ route('orders.show', $order->invoice_number) }}" variant="ghost" size="sm">View</flux:button>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-12 text-center">
+                            <td colspan="8" class="px-6 py-12 text-center">
                                 <div class="flex flex-col items-center justify-center">
                                     <div class="flex size-12 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-800">
                                         <span class="text-xl">📄</span>

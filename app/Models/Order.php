@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use App\Models\OrderProof;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -13,9 +14,11 @@ class Order extends Model
     protected $fillable = [
         'user_id',
         'invoice_number',
+        'membership',
         'status',
         'amount',
         'payload',
+        'payment_method',
     ];
 
     protected function casts(): array
@@ -29,6 +32,10 @@ class Order extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function proof() {
+        return $this->hasOne(OrderProof::class);
     }
 
     public static function generateInvoiceNumber(): string

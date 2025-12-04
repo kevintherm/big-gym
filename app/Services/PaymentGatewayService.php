@@ -6,59 +6,68 @@ use App\Models\Order;
 use App\Models\Subscription;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Midtrans\Config;
+use Midtrans\Snap;
 
 class PaymentGatewayService
 {
+    public $clientKey = null;
+
+    public function __construct()
+    {
+        $this->configureMidtrans();
+    }
+
+    private function configureMidtrans()
+    {
+        $this->clientKey = env("MIDTRANS_CLIENT_KEY");
+        Config::$clientKey = env("MIDTRANS_CLIENT_KEY");
+        Config::$serverKey = env('MIDTRANS_SECRET_KEY');
+        Config::$isProduction = false;
+        Config::$isSanitized = true;
+        Config::$is3ds = true; // Set 3DS transaction for credit card to true
+        Config::$appendNotifUrl = "https://example.com/test1,https://example.com/test2";
+    }
+
     /**
-     * Create a payment request to the gateway
+     * Create a payment instance and returns a redirect url
      * 
      * @param Order $order
-     * @return array Payment data (e.g., payment_url, qr_code, etc.)
+     * @return string Midtrans redirect url
      */
-    public function createPayment(Order $order): array
+    public function createPayment(Order $order): string
     {
-        // TODO: Implement actual payment gateway integration
-        // Example for Midtrans:
-        // $serverKey = config('services.midtrans.server_key');
-        // $isProduction = config('services.midtrans.is_production');
-        // $apiUrl = $isProduction 
-        //     ? 'https://app.midtrans.com/snap/v1/transactions'
-        //     : 'https://app.sandbox.midtrans.com/snap/v1/transactions';
-        
-        // $response = Http::withBasicAuth($serverKey, '')
-        //     ->post($apiUrl, [
-        //         'transaction_details' => [
-        //             'order_id' => $order->invoice_number,
-        //             'gross_amount' => $order->amount,
-        //         ],
-        //         'customer_details' => [
-        //             'first_name' => $order->user->name,
-        //             'email' => $order->user->email,
-        //         ],
-        //         'item_details' => [
-        //             [
-        //                 'id' => $order->payload['plan'],
-        //                 'price' => $order->amount,
-        //                 'quantity' => 1,
-        //                 'name' => $order->payload['plan_name'] . ' Membership',
-        //             ],
-        //         ],
-        //     ]);
-        
-        // if ($response->successful()) {
-        //     return [
-        //         'success' => true,
-        //         'payment_url' => $response->json('redirect_url'),
-        //         'token' => $response->json('token'),
-        //     ];
-        // }
-        
-        // For now, return mock data
-        return [
-            'success' => true,
-            'payment_url' => '#',
-            'qr_code' => 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' . urlencode($order->invoice_number),
+        $userDetails = [
+            'first_name' => $order->user->name,
+            'email' => $order->user->email,
+            'phone' => $order->user->phone,
+            'billing_address' => $order->user->address,
+            'shipping_address' => $order->user->address
         ];
+
+        $orderDetails = [
+            'order_id' => $order->invoice_number,
+            'gross_amount' => $order->amount
+        ];
+
+        $plan = Subscription::getPlan($order->membership);
+
+        $itemDetails = [
+            [
+                'id' => $order->id . $order->membership,
+                'price' => $plan['price'],
+                'quantity' => 1,
+                'name' => $plan['name'] . ' Membership'
+            ]
+        ];
+
+        $transaction = [
+            'transaction_details' => $orderDetails,
+            'customer_details' => $userDetails,
+            'item_details' => $itemDetails,
+        ];
+
+        return Snap::createTransaction($transaction)->redirect_url;
     }
 
     /**
@@ -102,7 +111,7 @@ class PaymentGatewayService
             // Handle different payment statuses
             if (in_array($status, ['capture', 'settlement'])) {
                 $order->markAsPaid();
-                $this->createSubscription($order);
+                Subscription::createSubscription($order);
                 return true;
             }
 
@@ -114,28 +123,5 @@ class PaymentGatewayService
             ]);
             return false;
         }
-    }
-
-    /**
-     * Create subscription after successful payment
-     * 
-     * @param Order $order
-     * @return Subscription
-     */
-    private function createSubscription(Order $order): Subscription
-    {
-        $plan = $order->payload['plan'];
-        
-        $expiredAt = match ($plan) {
-            Subscription::MEMBER_VISIT => now()->addDay(),
-            default => now()->addMonth(),
-        };
-
-        return Subscription::create([
-            'user_id' => $order->user_id,
-            'membership' => $plan,
-            'start_at' => now(),
-            'expired_at' => $expiredAt,
-        ]);
     }
 }

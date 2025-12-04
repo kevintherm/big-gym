@@ -24,12 +24,11 @@ Route::middleware(['auth', 'verified', 'role:_ADMIN_'])->group(function () {
 
 // [PUBLIC] Member Routes
 Route::middleware(['auth', 'verified'])->group(function () {
+    // Orders viewable by both admin and regular users
+    Volt::route('orders/{order:invoice_number}', 'orders.view-order')
+        ->name('orders.show');
 
     Route::middleware('member')->group(function () {
-        Volt::route('orders/{order:invoice_number}', 'orders.view-order')
-            ->name('orders.show');
-
-
         Route::get('dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 

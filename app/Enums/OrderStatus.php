@@ -6,6 +6,8 @@ enum OrderStatus
 {
     case Unpaid;
     case Paid;
+    case Rejected;
+    case Cancelled;
 
     public static function values(): array
     {

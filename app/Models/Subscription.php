@@ -55,4 +55,27 @@ class Subscription extends Model
             default => []
         };
     }
+
+    /**
+     * Create subscription after successful payment
+     * 
+     * @param Order $order
+     * @return Subscription
+     */
+    public static function createSubscription(Order $order): Subscription
+    {
+        $plan = $order->payload['plan'];
+
+        $expiredAt = match ($plan) {
+            Subscription::MEMBER_VISIT => now()->addDay(),
+            default => now()->addMonth(),
+        };
+
+        return Subscription::create([
+            'user_id' => $order->user_id,
+            'membership' => $plan,
+            'start_at' => now(),
+            'expired_at' => $expiredAt,
+        ]);
+    }
 }

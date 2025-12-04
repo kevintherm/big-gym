@@ -16,6 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('invoice_number')->unique();
+            $table->string('membership');
             $table->enum('status', OrderStatus::values())->default(OrderStatus::Unpaid);
             $table->integer('amount')->unsigned()->nullable();
             $table->json('payload')->nullable();

@@ -14,7 +14,7 @@ new class extends Component {
 
         $yesterdayCount = CheckIn::whereBeforeToday('date')->count();
 
-        $this->diffYesterday = $yesterdayCount == 0 ? 100 : ($yesterdayCount - $this->count) / $yesterdayCount * 100;
+        $this->diffYesterday = $yesterdayCount == 0 ? 0 : ($yesterdayCount - $this->count) / $yesterdayCount * 100;
     }
 
 }; ?>
