@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Masmerise\Toaster\Toaster;
+use App\Exports\EventsExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 new class extends Component {
     
@@ -19,7 +21,9 @@ new class extends Component {
         $user = Auth::user();
         $isAdmin = $user && $user->role === User::ROLE_ADMIN;
 
-        $query = Event::query()->orderBy('start_at', 'asc');
+        $query = Event::query()
+            ->withCount('eventUsers')
+            ->orderBy('start_at', 'asc');
 
         if (!$isAdmin) {
             $query->where('is_public', true);
@@ -43,6 +47,16 @@ new class extends Component {
 
         Toaster::info('Event deleted.');
     }
+
+    public function export()
+    {
+        if (!Auth::user()->isAdmin()) return abort(403);
+
+        return Excel::download(
+            new EventsExport(),
+            'events-' . now()->format('Y-m-d-His') . '.xlsx'
+        );
+    }
 }; ?>
 
 <div class="space-y-6">
@@ -52,7 +66,12 @@ new class extends Component {
             <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Upcoming events and competitions.</p>
         </div>
         @if($isAdmin)
-            <flux:button href="{{ route('events.create') }}" variant="primary">Create Event</flux:button>
+            <div class="flex gap-2">
+                <flux:button wire:click="export" variant="ghost" icon="arrow-down-tray">
+                    Export
+                </flux:button>
+                <flux:button href="{{ route('events.create') }}" variant="primary">Create Event</flux:button>
+            </div>
         @endif
     </div>
 
@@ -69,7 +88,7 @@ new class extends Component {
                 @endif
 
                 <div class="p-6 flex-1 flex flex-col">
-                    <div class="flex items-start justify-between">
+                    <div class="flex flex-col items-start justify-between">
                         <div>
                             <h3 class="text-lg font-semibold">{{ $event->name }}</h3>
                             <p class="text-sm text-neutral-500 dark:text-neutral-400">
@@ -85,11 +104,18 @@ new class extends Component {
                                 Private
                             </span>
                         @endif
-                    </div>
-
                     <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3 flex-1">
                         {{ $event->description }}
                     </p>
+
+                    <div class="mt-4 flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
+                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span>{{ $event->event_users_count ?? 0 }} participant{{ ($event->event_users_count ?? 0) !== 1 ? 's' : '' }}</span>
+                    </div>
+
+                    <div class="mt-6 flex items-center gap-3">
 
                     <div class="mt-6 flex items-center gap-3">
                         <flux:button href="{{ route('events.show', $event) }}" class="w-full justify-center">View</flux:button>

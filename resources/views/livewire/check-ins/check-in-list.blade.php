@@ -6,6 +6,8 @@ use App\Models\CheckIn;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use App\Exports\CheckInsExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 new class extends Component {
     use WithPagination;
@@ -69,13 +71,23 @@ new class extends Component {
     {
         $this->resetPage();
     }
+
+    public function export()
+    {
+        if (!Auth::user()->isAdmin()) return abort(403);
+
+        return Excel::download(
+            new CheckInsExport($this->search, $this->date, $this->sortBy, $this->sortDirection),
+            'check-ins-' . now()->format('Y-m-d-His') . '.xlsx'
+        );
+    }
 }; ?>
 
 <div class="space-y-6">
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-            <h1 class="text-3xl font-bold tracking-tight">Check-ins</h1>
-            <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Monitor daily gym check-ins.</p>
+            <h1 class="text-3xl font-bold tracking-tight">Check In</h1>
+            <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Manage gym members check ins.</p>
         </div>
     </div>
 
@@ -93,6 +105,9 @@ new class extends Component {
         <div>
             <flux:input wire:model.live="date" type="date" />
         </div>
+        <flux:button wire:click="export" variant="ghost" icon="arrow-down-tray">
+            Export
+        </flux:button>
     </div>
 
     <!-- Check-ins Table -->

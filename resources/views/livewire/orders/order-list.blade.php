@@ -7,6 +7,8 @@ use App\Enums\OrderStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use App\Models\Subscription;
+use App\Exports\OrdersExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 new class extends Component {
     use WithPagination;
@@ -90,9 +92,26 @@ new class extends Component {
             session()->flash('message', 'Order rejected. User can checkout again with new order.');
         }
     }
+
+    public function export()
+    {
+        if (!Auth::user()->isAdmin()) return abort(403);
+
+        return Excel::download(
+            new OrdersExport($this->search, $this->statusFilter, $this->sortBy, $this->sortDirection),
+            'orders-' . now()->format('Y-m-d-His') . '.xlsx'
+        );
+    }
 }; ?>
 
 <div class="space-y-6">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+            <h1 class="text-3xl font-bold tracking-tight">Orders</h1>
+            <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Manage orders.</p>
+        </div>
+    </div>
+
     @if (session('message'))
         <div class="rounded-lg bg-green-50 p-4 dark:bg-green-950/20">
             <div class="flex">
@@ -108,13 +127,6 @@ new class extends Component {
         </div>
     @endif
 
-    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-            <h1 class="text-3xl font-bold tracking-tight">Orders</h1>
-            <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Manage all membership orders and payments.</p>
-        </div>
-    </div>
-
     <!-- Filters -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div class="flex-1">
@@ -126,6 +138,20 @@ new class extends Component {
                 icon="magnifying-glass"
             />
         </div>
+        <div>
+            <flux:select wire:model.live="statusFilter" class="block w-full rounded-lg border-neutral-200 bg-white px-3 py-2 text-sm placeholder-neutral-400 focus:border-neutral-400 focus:ring-0 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:focus:border-neutral-500">
+                <flux:select.option value="">All Status</flux:select.option>
+                <flux:select.option value="Unpaid">Unpaid</flux:select.option>
+                <flux:select.option value="Paid">Paid</flux:select.option>
+                <flux:select.option value="Rejected">Rejected</flux:select.option>
+                <flux:select.option value="Cancelled">Cancelled</flux:select.option>
+            </flux:select>
+        </div>
+        <flux:button wire:click="export" variant="ghost" icon="arrow-down-tray">
+            Export
+        </flux:button>
+    </div>
+    <div>
         <div>
             <flux:select wire:model.live="statusFilter" class="block w-full rounded-lg border-neutral-200 bg-white px-3 py-2 text-sm placeholder-neutral-400 focus:border-neutral-400 focus:ring-0 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:focus:border-neutral-500">
                 <flux:select.option value="">All Status</flux:select.option>

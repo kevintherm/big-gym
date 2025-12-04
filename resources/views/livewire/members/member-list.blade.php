@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Masmerise\Toaster\Toaster;
+use App\Exports\MembersExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 new class extends Component {
     use WithPagination;
@@ -63,6 +65,16 @@ new class extends Component {
 
         Toaster::success('Member deleted successfully.');
     }
+
+    public function export()
+    {
+        if (!Auth::user()->isAdmin()) return abort(403);
+
+        return Excel::download(
+            new MembersExport($this->search, $this->sortBy, $this->sortDirection),
+            'members-' . now()->format('Y-m-d-His') . '.xlsx'
+        );
+    }
 }; ?>
 
 <div class="space-y-6">
@@ -84,6 +96,9 @@ new class extends Component {
                 icon="magnifying-glass"
             />
         </div>
+        <flux:button wire:click="export" variant="ghost" icon="arrow-down-tray">
+            Export
+        </flux:button>
     </div>
 
     <!-- Members Table -->
@@ -149,9 +164,7 @@ new class extends Component {
                                 <div class="text-sm text-neutral-500 dark:text-neutral-400">{{ $member->phone ?? 'N/A' }}</div>
                             </td>
                             <td class="whitespace-nowrap px-6 py-4">
-                                @php
-                                    $activeSub = $member->activeSubscriptions()->first();
-                                @endphp
+                                @php($activeSub = $member->activeSubscriptions()->first())
                                 @if($activeSub)
                                     <div>
                                         <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800 dark:bg-green-900 dark:text-green-300">
